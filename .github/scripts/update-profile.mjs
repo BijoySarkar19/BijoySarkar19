@@ -213,7 +213,8 @@ async function fetchLiveContributionsFromPage(username) {
         };
       });
 
-      console.log(`[SUCCESS] Live contributions parsed from GitHub: ${total} contributions across ${days.length} days`);
+      days.sort((a, b) => a.date.localeCompare(b.date));
+      console.log(`[SUCCESS] Live contributions parsed and sorted chronologically: ${total} contributions across ${days.length} days`);
       return { totalContributions: total, calendarDays: days };
     }
   } catch (err) {
@@ -231,6 +232,7 @@ function buildCalendarSVG(contributionDays, totalContributions) {
   const top = 92;
 
   const days = [...contributionDays];
+  days.sort((a, b) => a.date.localeCompare(b.date));
   const weeks = [];
 
   for (let i = 0; i < days.length; i += 7) {
@@ -240,6 +242,7 @@ function buildCalendarSVG(contributionDays, totalContributions) {
   let squares = "";
   let monthLabels = "";
   let previousMonth = -1;
+  let previousX = -999;
 
   weeks.forEach((week, weekIndex) => {
     week.forEach((day, dayIndex) => {
@@ -260,11 +263,12 @@ function buildCalendarSVG(contributionDays, totalContributions) {
     if (!firstDay) return;
 
     const month = new Date(firstDay.date + "T00:00:00Z").getUTCMonth();
-    if (month !== previousMonth) {
-      const x = left + weekIndex * (cell + gap);
+    const x = left + weekIndex * (cell + gap);
+    if (month !== previousMonth && (x - previousX >= 35)) {
       const monthName = new Date(firstDay.date + "T00:00:00Z").toLocaleString("en-US", { month: "short", timeZone: "UTC" });
       monthLabels += `<text x="${x}" y="80" fill="#93B4D8" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${monthName}</text>`;
       previousMonth = month;
+      previousX = x;
     }
   });
 
@@ -322,6 +326,7 @@ function buildCalendarSVG(contributionDays, totalContributions) {
 // Generates the synchronized contribution snake that actively BITES and consumes the 535-contribution grid!
 function buildSynchronizedSnakeSVG(contributionDays) {
   const days = [...contributionDays];
+  days.sort((a, b) => a.date.localeCompare(b.date));
   const grid = {};
   
   days.forEach((day, i) => {
