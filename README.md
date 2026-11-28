@@ -359,7 +359,7 @@ Full-stack developer portfolio and intelligent showcase featuring interactive 30
   <a href="https://bijoy-sarkar-portfolio.vercel.app/"><img draggable="false" src="https://img.shields.io/badge/🌐_VISIT_PORTFOLIO-Live_Website-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit Portfolio"/></a>
 </p>
 
-Play the interactive **Commit Hunter** game directly in your browser! Collect green GitHub contribution blocks (+1) and bonus golden stars (+5) to match or beat your 535-contribution streak! Works on keyboard (Arrow keys / WASD) and touchscreens.
+Play the interactive **Commit Hunter** game directly in your browser! Collect green GitHub contribution blocks (+1) and bonus golden stars (+5) to match or beat your 588-contribution streak! Works on keyboard (Arrow keys / WASD) and touchscreens.
 
 </div>
 

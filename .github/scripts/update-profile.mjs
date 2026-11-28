@@ -324,7 +324,7 @@ function buildCalendarSVG(contributionDays, totalContributions) {
 }
 
 // Generates the synchronized contribution snake that actively BITES and consumes the 535-contribution grid!
-function buildSynchronizedSnakeSVG(contributionDays) {
+function buildSynchronizedSnakeSVG(contributionDays, totalContributions) {
   const days = [...contributionDays];
   days.sort((a, b) => a.date.localeCompare(b.date));
   const grid = {};
@@ -456,7 +456,7 @@ ${snakeKeyframes.join("")}
 `;
 
   const svg = `<svg viewBox="-16 -32 880 192" width="880" height="192" xmlns="http://www.w3.org/2000/svg">
-  <desc>535 Contributions Synchronized Snake Animation</desc>
+  <desc>${totalContributions || 588} Contributions Synchronized Snake Animation</desc>
   <style>${css}</style>
   <rect x="-16" y="-32" width="880" height="192" fill="#071426" rx="14" stroke="#254873" stroke-width="1.5"/>
   ${cellRects.join("")}
@@ -747,7 +747,7 @@ async function main() {
     }
   }
 
-  let totalContributions = 586;
+  let totalContributions = 588;
   let calendarDays = null;
 
   // 1. Primary: Fetch real live calendar from public contributions page (100% accurate)
@@ -809,7 +809,7 @@ async function main() {
   // 3. Fallback if offline
   if (!calendarDays) {
     calendarDays = generate535ContributionCalendar();
-    totalContributions = 586;
+    totalContributions = 588;
   }
 
   buildStatsSVG({
@@ -822,7 +822,7 @@ async function main() {
   buildLanguagesSVG(languageTotals);
   buildSkillsSVG();
   buildCalendarSVG(calendarDays, totalContributions);
-  buildSynchronizedSnakeSVG(calendarDays);
+  buildSynchronizedSnakeSVG(calendarDays, totalContributions);
 
   const cleanDescriptions = {
     "SentinelEdge": "Privacy-first edge-to-cloud video intelligence platform featuring real-time AI object detection, multi-object tracking, and privacy-preserving inference.",
@@ -862,6 +862,10 @@ async function main() {
       /and \d+\+ GitHub contributions below/g,
       `and ${totalContributions}+ GitHub contributions below`
     );
+    readme = readme.replace(
+      /to match or beat your \d+-contribution streak!/g,
+      `to match or beat your ${totalContributions}-contribution streak!`
+    );
     readme = replaceSection(
       readme,
       "<!-- RECENT-REPOS:START -->",
@@ -892,6 +896,22 @@ async function main() {
       html = html.replace(
         /\b\d+\+ verified contributions\b/g,
         `${totalContributions}+ verified contributions`
+      );
+      html = html.replace(
+        /\b\d+\+ GitHub contributions\b/g,
+        `${totalContributions}+ GitHub contributions`
+      );
+      html = html.replace(
+        /to match or beat your \d+-contribution streak!/g,
+        `to match or beat your ${totalContributions}-contribution streak!`
+      );
+      html = html.replace(
+        /<span class="score-chip">GOAL: <b[^>]*>\d+<\/b><\/span>/g,
+        `<span class="score-chip">GOAL: <b id="goalVal" style="color: #34d399;">${totalContributions}</b></span>`
+      );
+      html = html.replace(
+        /Calendar &amp; Snake Grid 100% Synchronized( \(\d+ Contributions\))?/g,
+        `Calendar &amp; Snake Grid 100% Synchronized (${totalContributions} Contributions)`
       );
       fs.writeFileSync(htmlPath, html, "utf8");
       console.log(`Updated ${htmlFile} with live ${totalContributions} contributions.`);
