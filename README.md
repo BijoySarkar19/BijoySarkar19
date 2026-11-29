@@ -25,7 +25,7 @@
 <p align="center">
   <b>Welcome to the official GitHub profile of Bijoy Sarkar</b><br/>
   Passionate Software Developer &amp; AI/ML Engineer specializing in Computer Vision, Deep Learning, and Scalable Full-Stack Systems.<br/>
-  Explore verified open-source projects, system architectures, and 589+ GitHub contributions below.
+  Explore verified open-source projects, system architectures, and 587+ GitHub contributions below.
 </p>
 
 <p align="center">
@@ -90,7 +90,7 @@ I am a passionate software developer with extensive hands-on experience in build
 </tr>
 <tr>
 <td align="center" width="50%">
-  <h3>589+</h3>
+  <h3>587+</h3>
   <sub>CONTRIBUTIONS</sub>
 </td>
 <td align="center" width="50%">
@@ -311,7 +311,7 @@ Full-stack developer portfolio and intelligent showcase featuring interactive 30
 <a name="contributions"></a>
 <div align="center">
 
-<h2>◈ GITHUB CONTRIBUTION ACTIVITY (589 CONTRIBUTIONS) ◈</h2>
+<h2>◈ GITHUB CONTRIBUTION ACTIVITY (587 CONTRIBUTIONS) ◈</h2>
 <p><i>Rolling 12-month activity timeline &amp; synchronized activity snake</i></p>
 
 <a href="https://github.com/BijoySarkar19">
@@ -359,7 +359,7 @@ Full-stack developer portfolio and intelligent showcase featuring interactive 30
   <a href="https://bijoy-sarkar-portfolio.vercel.app/"><img draggable="false" src="https://img.shields.io/badge/🌐_VISIT_PORTFOLIO-Live_Website-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit Portfolio"/></a>
 </p>
 
-Play the interactive **Commit Hunter** game directly in your browser! Collect green GitHub contribution blocks (+1) and bonus golden stars (+5) to match or beat your 589-contribution streak! Works on keyboard (Arrow keys / WASD) and touchscreens.
+Play the interactive **Commit Hunter** game directly in your browser! Collect green GitHub contribution blocks (+1) and bonus golden stars (+5) to match or beat your 587-contribution streak! Works on keyboard (Arrow keys / WASD) and touchscreens.
 
 </div>
 
