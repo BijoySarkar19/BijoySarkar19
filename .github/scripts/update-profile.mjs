@@ -183,6 +183,22 @@ async function fetchLiveContributionsFromPage(username) {
     }
     const html = await res.text();
 
+    // Parse month labels from native GitHub row 0
+    const monthLabelsList = [];
+    const row0Match = html.match(/<tr[^>]*>(.*?)<\/tr>/s);
+    if (row0Match) {
+      let currentCol = 0;
+      for (const td of row0Match[1].matchAll(/<td([^>]*)>(.*?)<\/td>/gs)) {
+        const csMatch = td[1].match(/colspan="(\d+)"/);
+        const colspan = csMatch ? parseInt(csMatch[1], 10) : 1;
+        const nameMatch = td[2].match(/>([A-Z][a-z]{2})<\/span>/);
+        if (nameMatch) {
+          monthLabelsList.push({ name: nameMatch[1], col: currentCol });
+        }
+        currentCol += colspan;
+      }
+    }
+
     const tdMatches = [...html.matchAll(/<td[^>]*data-date="([^"]+)"[^>]*id="([^"]+)"[^>]*data-level="([^"]+)"/g)];
     const tooltips = {};
     for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>(.*?)<\/tool-tip>/gs)) {
@@ -206,16 +222,23 @@ async function fetchLiveContributionsFromPage(username) {
           count = level > 0 ? level : 0;
         }
         total += count;
+
+        const coordMatch = compId.match(/contribution-day-component-(\d+)-(\d+)/);
+        const dayOfWeek = coordMatch ? parseInt(coordMatch[1], 10) : new Date(date + "T00:00:00Z").getUTCDay();
+        const weekIndex = coordMatch ? parseInt(coordMatch[2], 10) : 0;
+
         return {
           date,
           contributionCount: count,
           level,
+          dayOfWeek,
+          weekIndex
         };
       });
 
       days.sort((a, b) => a.date.localeCompare(b.date));
-      console.log(`[SUCCESS] Live contributions parsed and sorted chronologically: ${total} contributions across ${days.length} days`);
-      return { totalContributions: total, calendarDays: days };
+      console.log(`[SUCCESS] Live contributions parsed and aligned with native grid: ${total} contributions across ${days.length} days`);
+      return { totalContributions: total, calendarDays: days, monthLabelsList };
     }
   } catch (err) {
     console.warn(`Could not fetch live contributions from public page: ${err.message}`);
@@ -223,7 +246,7 @@ async function fetchLiveContributionsFromPage(username) {
   return null;
 }
 
-function buildCalendarSVG(contributionDays, totalContributions) {
+function buildCalendarSVG(contributionDays, totalContributions, monthLabelsList = []) {
   const width = 1000;
   const height = 230;
   const cell = 12;
@@ -231,46 +254,43 @@ function buildCalendarSVG(contributionDays, totalContributions) {
   const left = 62;
   const top = 92;
 
-  const days = [...contributionDays];
-  days.sort((a, b) => a.date.localeCompare(b.date));
-  const weeks = [];
-
-  for (let i = 0; i < days.length; i += 7) {
-    weeks.push(days.slice(i, i + 7));
-  }
+  const GITHUB_LEVEL_COLORS = {
+    0: "#14243B",
+    1: "#0E4429",
+    2: "#006D32",
+    3: "#26A641",
+    4: "#39D353",
+  };
 
   let squares = "";
-  let monthLabels = "";
-  let previousMonth = -1;
-  let previousX = -999;
+  contributionDays.forEach(day => {
+    const count = day.contributionCount || 0;
+    const x = left + (day.weekIndex !== undefined ? day.weekIndex : 0) * (cell + gap);
+    const y = top + (day.dayOfWeek !== undefined ? day.dayOfWeek : 0) * (cell + gap);
+    const color = GITHUB_LEVEL_COLORS[day.level !== undefined ? day.level : getLevel(count)] || getContributionColor(count);
+    const isHigh = (day.level >= 3) || (count >= 10);
 
-  weeks.forEach((week, weekIndex) => {
-    week.forEach((day, dayIndex) => {
-      const count = day.contributionCount || 0;
-      const x = left + weekIndex * (cell + gap);
-      const y = top + dayIndex * (cell + gap);
-      const color = getContributionColor(count);
-      const isHigh = count >= 8;
-
-      squares += `
-        <rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5"
-          fill="${color}" stroke="#1E3A5F" stroke-width="0.5"${isHigh ? ' class="active-cell"' : ''}>
-          <title>${escapeHTML(day.date)}: ${count} contribution${count === 1 ? "" : "s"}</title>
-        </rect>`;
-    });
-
-    const firstDay = week[0];
-    if (!firstDay) return;
-
-    const month = new Date(firstDay.date + "T00:00:00Z").getUTCMonth();
-    const x = left + weekIndex * (cell + gap);
-    if (month !== previousMonth && (x - previousX >= 35)) {
-      const monthName = new Date(firstDay.date + "T00:00:00Z").toLocaleString("en-US", { month: "short", timeZone: "UTC" });
-      monthLabels += `<text x="${x}" y="80" fill="#93B4D8" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${monthName}</text>`;
-      previousMonth = month;
-      previousX = x;
-    }
+    squares += `
+      <rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5"
+        fill="${color}" stroke="#1E3A5F" stroke-width="0.5"${isHigh ? ' class="active-cell"' : ''}>
+        <title>${escapeHTML(day.date)}: ${count} contribution${count === 1 ? "" : "s"}</title>
+      </rect>`;
   });
+
+  let monthLabels = "";
+  if (monthLabelsList && monthLabelsList.length > 0) {
+    monthLabelsList.forEach(m => {
+      const x = left + m.col * (cell + gap);
+      monthLabels += `<text x="${x}" y="80" fill="#93B4D8" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${m.name}</text>`;
+    });
+  } else {
+    // Fallback if month list not supplied
+    const months = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+    months.forEach((name, i) => {
+      const x = left + Math.round(i * 4.4) * (cell + gap);
+      monthLabels += `<text x="${x}" y="80" fill="#93B4D8" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${name}</text>`;
+    });
+  }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
@@ -330,10 +350,10 @@ function buildSynchronizedSnakeSVG(contributionDays, totalContributions) {
   const grid = {};
   
   days.forEach((day, i) => {
-    const w = Math.floor(i / 7);
-    const d = i % 7;
-    const count = day.contributionCount || 0;
-    grid[`${w},${d}`] = getLevel(count);
+    const w = day.weekIndex !== undefined ? day.weekIndex : Math.floor(i / 7);
+    const d = day.dayOfWeek !== undefined ? day.dayOfWeek : (i % 7);
+    const level = day.level !== undefined ? day.level : getLevel(day.contributionCount || 0);
+    grid[`${w},${d}`] = level;
   });
 
   // Boustrophedon sweep through all 53 columns
@@ -477,7 +497,7 @@ function buildStatsSVG({ repos, followers, stars, contributions }) {
     { label: "PUBLIC REPOSITORIES", value: repos },
     { label: "FOLLOWERS", value: followers },
     { label: "TOTAL STARS", value: stars },
-    { label: "CONTRIBUTIONS · 1 YEAR", value: contributions },
+    { label: "CONTRIBUTIONS &#183; 1 YEAR", value: contributions },
   ];
 
   const cards = metrics.map((item, i) => {
@@ -747,14 +767,16 @@ async function main() {
     }
   }
 
-  let totalContributions = 588;
+  let totalContributions = 587;
   let calendarDays = null;
+  let monthLabelsList = [];
 
   // 1. Primary: Fetch real live calendar from public contributions page (100% accurate)
   const liveResult = await fetchLiveContributionsFromPage(USER);
   if (liveResult && liveResult.totalContributions > 0) {
     totalContributions = liveResult.totalContributions;
     calendarDays = liveResult.calendarDays;
+    monthLabelsList = liveResult.monthLabelsList || [];
     console.log(`Using live calendar: ${totalContributions} contributions`);
   }
 
@@ -821,7 +843,7 @@ async function main() {
 
   buildLanguagesSVG(languageTotals);
   buildSkillsSVG();
-  buildCalendarSVG(calendarDays, totalContributions);
+  buildCalendarSVG(calendarDays, totalContributions, monthLabelsList);
   buildSynchronizedSnakeSVG(calendarDays, totalContributions);
 
   const cleanDescriptions = {
