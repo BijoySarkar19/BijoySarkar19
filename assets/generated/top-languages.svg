@@ -25,19 +25,19 @@
   <text x="46" y="74" fill="#94A3B8" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Aggregated from public repository language data</text>
   
   <rect x="44" y="102" width="912" height="20" rx="6" fill="#0A182F" stroke="#1E3A5F" stroke-width="1"/>
-  <rect x="46" y="104" width="365.6895434059403" height="16" fill="#3178C6" rx="4"/><rect x="411.6895434059403" y="104" width="176.1098617988386" height="16" fill="#E34C26"/><rect x="587.7994052047789" y="104" width="140.91259268286424" height="16" fill="#3572A5"/><rect x="728.7119978876431" y="104" width="119.47973805064527" height="16" fill="#00B4AB"/><rect x="848.1917359382883" y="104" width="37.128150362179404" height="16" fill="#563D7C"/><rect x="885.3198863004677" y="104" width="36.048778766965135" height="16" fill="#F1E05A"/><rect x="921.3686650674329" y="104" width="14.917070751126735" height="16" fill="#38BDF8"/><rect x="936.2857358185596" y="104" width="6.369214536778101" height="16" fill="#38BDF8"/>
+  <rect x="46" y="104" width="365.156987114646" height="16" fill="#3178C6" rx="4"/><rect x="411.156987114646" y="104" width="177.01896930389998" height="16" fill="#E34C26"/><rect x="588.175956418546" y="104" width="139.43569210020033" height="16" fill="#3572A5"/><rect x="727.6116485187463" y="104" width="120.0900940782906" height="16" fill="#00B4AB"/><rect x="847.7017425970369" y="104" width="38.22704192202675" height="16" fill="#563D7C"/><rect x="885.9287845190636" y="104" width="35.78188857375196" height="16" fill="#F1E05A"/><rect x="921.7106730928156" y="104" width="14.760725387915931" height="16" fill="#38BDF8"/><rect x="936.4713984807315" y="104" width="6.302458993633353" height="16" fill="#38BDF8"/>
   
       <circle cx="52" cy="152" r="6" fill="#3178C6"/>
       <text x="68" y="156" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">TypeScript</text>
-      <text x="276" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">40.3%</text>
+      <text x="276" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">40.2%</text>
     
       <circle cx="362" cy="152" r="6" fill="#E34C26"/>
       <text x="378" y="156" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">HTML</text>
-      <text x="586" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">19.4%</text>
+      <text x="586" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">19.5%</text>
     
       <circle cx="672" cy="152" r="6" fill="#3572A5"/>
       <text x="688" y="156" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Python</text>
-      <text x="896" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">15.5%</text>
+      <text x="896" y="156" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">15.4%</text>
     
       <circle cx="52" cy="186" r="6" fill="#00B4AB"/>
       <text x="68" y="190" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Dart</text>
@@ -45,11 +45,11 @@
     
       <circle cx="362" cy="186" r="6" fill="#563D7C"/>
       <text x="378" y="190" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">CSS</text>
-      <text x="586" y="190" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">4.1%</text>
+      <text x="586" y="190" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">4.2%</text>
     
       <circle cx="672" cy="186" r="6" fill="#F1E05A"/>
       <text x="688" y="190" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">JavaScript</text>
-      <text x="896" y="190" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">4.0%</text>
+      <text x="896" y="190" fill="#8DBBFF" font-size="13" font-weight="700" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">3.9%</text>
     
       <circle cx="52" cy="220" r="6" fill="#38BDF8"/>
       <text x="68" y="224" fill="#E2E8F0" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Kotlin</text>
