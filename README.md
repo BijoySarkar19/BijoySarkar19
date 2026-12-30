@@ -339,10 +339,10 @@ Full-stack developer portfolio and intelligent showcase featuring interactive 30
 
 <!-- RECENT-REPOS:START -->
 
+- **[BijoySarkar19](https://github.com/BijoySarkar19/BijoySarkar19)** — Personal GitHub profile README showcasing projects, technical skills, internships, and engineering journey.
 - **[zordar](https://github.com/BijoySarkar19/zordar)** — Open-source AR laser tag for Android phones and tablets. Turn your house into the arena with up to 12 friends in Solo, Duo or Squad. Plays over Wi-Fi or a hotspot with no internet, no sign-up and no extra gear. In development.
 - **[SentinelEdge](https://github.com/BijoySarkar19/SentinelEdge)** — Privacy-first edge-to-cloud video intelligence platform featuring real-time AI object detection, multi-object tracking, and privacy-preserving inference.
 - **[CivicLens-Core](https://github.com/BijoySarkar19/CivicLens-Core)** — Intelligent public infrastructure intelligence system for digital municipal corporations and civic authorities.
-- **[BijoySarkar19](https://github.com/BijoySarkar19/BijoySarkar19)** — Personal GitHub profile README showcasing projects, technical skills, internships, and engineering journey.
 - **[Bijoy-Sarkar-portfolio](https://github.com/BijoySarkar19/Bijoy-Sarkar-portfolio)** — Full-stack developer portfolio & intelligent systems showcase featuring interactive 300-frame scroll canvas and AI/ML engineering projects.
 
 <!-- RECENT-REPOS:END -->
